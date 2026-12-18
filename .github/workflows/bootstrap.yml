@@ -19,7 +19,7 @@ jobs:
 
       - name: Fetch site files
         run: |
-          curl -fsSL "https://tmpfiles.org/dl/w8ArGo461e8I/site.tar.gz" -o /tmp/site.tar.gz
+          curl -fsSL "https://tmpfiles.org/dl/1797571822.4115391eb8816c7e/w8ArGo461e8I/site.tar.gz" -o /tmp/site.tar.gz
           tar -xzf /tmp/site.tar.gz -C .
 
       - name: Commit site files
