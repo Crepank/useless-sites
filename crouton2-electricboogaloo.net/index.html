@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crouton 2: Electric Boogaloo</title>
+  <meta name="description" content="A white page and a crouton. Click the crouton to add another one.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main id="page">
+    <h1 class="sr-only">Crouton 2: Electric Boogaloo</h1>
+    <!-- Croutons are added here by crouton.js. -->
+  </main>
+
+  <div class="hud">
+    <p class="count" aria-live="polite"><span id="count">1</span> <span id="word">crouton</span></p>
+    <p class="hint">Click a crouton to add one.</p>
+    <button id="reset" type="button" hidden>Start again with one</button>
+  </div>
+
+  <script src="crouton.js"></script>
+</body>
+</html>

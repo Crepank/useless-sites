@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Office chair</title>
+  <meta name="description" content="Grab an office chair, drag it left or right, and let go. It spins for a while.">
+  <meta name="theme-color" content="#d9eee8">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main class="page">
+    <header class="top">
+      <div>
+        <p class="kicker">officechair.club</p>
+        <h1>Office chair.</h1>
+      </div>
+      <p class="intro">Grab the chair. Drag left or right. Let go. It will keep spinning for a while.</p>
+    </header>
+
+    <section class="room" id="room" aria-label="An empty room with one office chair">
+      <div class="room-meta" aria-hidden="true">
+        <span class="meta-chip">Room 4B</span>
+        <span class="meta-chip"><b id="flick-count">0</b> <span id="flick-word">flicks</span></span>
+      </div>
+
+      <svg class="chair" id="chair" viewBox="0 0 240 240" role="img" aria-label="A swivel office chair seen from above. Drag left or right, then let go." tabindex="0" focusable="true">
+        <ellipse cx="120" cy="131" rx="82" ry="76" fill="#141414" opacity=".11"/>
+        <g fill="none" stroke="#141414" stroke-width="11" stroke-linecap="round">
+          <path d="M120 120V42"/>
+          <path d="M120 120l74.2-24.1"/>
+          <path d="M120 120l45.9 63.1"/>
+          <path d="M120 120l-45.9 63.1"/>
+          <path d="M120 120l-74.2-24.1"/>
+        </g>
+        <g fill="#fffdf8" stroke="#141414" stroke-width="5">
+          <circle cx="120" cy="42" r="11"/>
+          <circle cx="194.2" cy="95.9" r="11"/>
+          <circle cx="165.9" cy="183.1" r="11"/>
+          <circle cx="74.1" cy="183.1" r="11"/>
+          <circle cx="45.8" cy="95.9" r="11"/>
+        </g>
+        <rect x="53" y="28" width="134" height="44" rx="21" fill="#145e55" stroke="#141414" stroke-width="6"/>
+        <path d="M84 42h72" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+        <rect x="36" y="76" width="26" height="76" rx="13" fill="#fffdf8" stroke="#141414" stroke-width="6"/>
+        <rect x="178" y="76" width="26" height="76" rx="13" fill="#fffdf8" stroke="#141414" stroke-width="6"/>
+        <rect x="64" y="72" width="112" height="112" rx="34" fill="#1d7c6f" stroke="#141414" stroke-width="6"/>
+        <rect x="80" y="88" width="80" height="80" rx="24" fill="none" stroke="#fffdf8" stroke-width="3" stroke-dasharray="5 6" opacity=".5"/>
+        <circle cx="120" cy="128" r="6" fill="#141414" opacity=".45"/>
+      </svg>
+
+      <p class="room-hint" aria-hidden="true">Drag left or right. Then let go.</p>
+    </section>
+
+    <footer class="controls">
+      <button class="flick-btn" id="flick-btn" type="button">Flick the chair <span aria-hidden="true">→</span></button>
+      <p class="tip">Or press Space. The chair has no brakes.</p>
+    </footer>
+  </main>
+
+  <script src="chair.js"></script>
+</body>
+</html>

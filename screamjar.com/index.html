@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The scream jar</title>
+  <meta name="description" content="Type a scream and keep it in a jar. Tip the jar out when it gets too loud.">
+  <meta name="theme-color" content="#f9dbe2">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main class="wrap">
+    <header class="intro">
+      <p class="kicker">screamjar.com</p>
+      <h1>The <em>scream</em> jar.</h1>
+      <p class="lede">Some noises are too loud to keep in your head. Put them in this jar instead. It is not a real jar.</p>
+    </header>
+
+    <section class="jar-stage" aria-label="A glass jar for screams">
+      <div class="jar-scale">
+        <div class="jar-scene" id="jar-scene" aria-hidden="true">
+          <div class="jar-floor"></div>
+          <div class="jar-neck"></div>
+          <div class="jar" id="jar">
+            <div class="letters" id="letters"></div>
+            <span class="jar-label">SCREAM</span>
+            <span class="jar-shine"></span>
+          </div>
+          <div class="jar-lid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-area">
+      <form id="scream-form" novalidate>
+        <label for="scream-input">Your scream</label>
+        <div class="field-row">
+          <input id="scream-input" name="scream" type="text" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAAAAAAAA" aria-describedby="scream-hint scream-error">
+          <button class="add-btn" type="submit">Put it in the jar <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="hint" id="scream-hint">Press Enter to add it. Spaces are ignored. Up to 40 characters per scream.</p>
+        <p class="error" id="scream-error" role="alert"></p>
+      </form>
+
+      <div class="stats">
+        <p><span>Screams added</span><strong id="scream-count">0</strong></p>
+        <p><span>Letters in jar</span><strong id="letter-count">0</strong></p>
+        <button class="tip-btn" id="tip-btn" type="button" disabled>Tip out the jar</button>
+      </div>
+
+      <p class="small-print">Screams are not saved. They stay in the jar until you close the tab or tip them out.</p>
+    </div>
+  </main>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <script src="screamjar.js"></script>
+</body>
+</html>

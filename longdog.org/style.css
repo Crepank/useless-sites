@@ -1,0 +1,229 @@
+:root {
+  --bg: #f1e0c8;
+  --ink: #141414;
+  --card: #fffdf8;
+  --brown: #a85b26;
+  --orange: #f15a24;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+.top {
+  flex: none;
+  padding: 64px 24px 12px;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.top h1 {
+  margin: 0;
+  font: 400 clamp(3.2rem, 7vw, 5.2rem)/0.9 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.intro {
+  max-width: 580px;
+  margin: 12px auto 0;
+  color: #4b4135;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+/* Scrolling hall */
+.hall {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-height: 260px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.hall:active {
+  cursor: grabbing;
+}
+
+.hall::-webkit-scrollbar {
+  height: 10px;
+}
+
+.hall::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hall::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--bg);
+}
+
+.scene {
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: max-content;
+  margin: 0 auto;
+  padding: 4px 36px 10px;
+}
+
+#dog {
+  display: block;
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 280px;
+  overflow: visible;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 28px 18px;
+  border-top: 1.5px solid var(--ink);
+  background: var(--bg);
+}
+
+.longer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 4px 4px 0 var(--brown);
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.longer-btn span {
+  font-size: 20px;
+  line-height: 0.5;
+}
+
+.longer-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--brown);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.longer-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.longer-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.meter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.meter span {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.meter strong {
+  min-width: 4.5ch;
+  font: 400 clamp(2.1rem, 4vw, 3rem)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .top {
+    padding: 62px 16px 10px;
+  }
+
+  .top h1 {
+    font-size: clamp(2.8rem, 14vw, 4rem);
+  }
+
+  .intro {
+    margin-top: 8px;
+    font-size: 0.93rem;
+  }
+
+  .hall {
+    min-height: 230px;
+  }
+
+  .scene {
+    padding: 4px 18px 8px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 16px 15px;
+  }
+
+  .longer-btn {
+    flex: 1 1 100%;
+    padding: 15px 16px;
+  }
+
+  .meter {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .back {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .longer-btn {
+    transition: none;
+  }
+}

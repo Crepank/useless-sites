@@ -1,0 +1,299 @@
+:root {
+  --bg: #d9eee8;
+  --room: #f6f2e8;
+  --ink: #141414;
+  --card: #fffdf8;
+  --accent: #1d7c6f;
+  --deep: #145e55;
+  --orange: #f15a24;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 1160px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 74px 28px 22px;
+}
+
+.top {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 40px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 6.4vw, 5rem)/0.88 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.intro {
+  max-width: 330px;
+  margin: 0 0 2px;
+  color: #31463f;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* The room */
+.room {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background-color: var(--room);
+  background-image:
+    linear-gradient(rgba(20, 20, 20, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  box-shadow: 8px 8px 0 var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.room::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(48%, 380px);
+  aspect-ratio: 1.65;
+  border: 1.5px dashed rgba(20, 20, 20, 0.28);
+  background: rgba(29, 124, 111, 0.07);
+  transform: translate(-50%, -46%) rotate(-3deg);
+  pointer-events: none;
+}
+
+.room-meta {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.meta-chip {
+  padding: 6px 8px;
+  border: 1.5px solid var(--ink);
+  background: rgba(246, 242, 232, 0.93);
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meta-chip b {
+  font-weight: 500;
+}
+
+.room-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 6;
+  margin: 0;
+  padding: 6px 9px;
+  border: 1.5px solid var(--ink);
+  background: rgba(246, 242, 232, 0.93);
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* The chair */
+.chair {
+  --chair-size: clamp(156px, 28vmin, 206px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: block;
+  width: var(--chair-size);
+  height: var(--chair-size);
+  margin-top: calc(var(--chair-size) / -2);
+  margin-left: calc(var(--chair-size) / -2);
+  border-radius: 50%;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.chair.is-grabbed {
+  cursor: grabbing;
+}
+
+.chair:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 6px;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.flick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 4px 4px 0 var(--accent);
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.flick-btn span {
+  font-size: 20px;
+  line-height: 0.5;
+}
+
+.flick-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--accent);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.flick-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.flick-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.tip {
+  margin: 0;
+  color: #405b53;
+  font: 400 11px/1.5 var(--mono);
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 640px) {
+  .page {
+    gap: 14px;
+    padding: 72px 16px 16px;
+  }
+
+  .top {
+    gap: 8px;
+  }
+
+  .kicker {
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: clamp(2.9rem, 14vw, 4rem);
+  }
+
+  .intro {
+    max-width: 100%;
+    font-size: 0.94rem;
+  }
+
+  .room {
+    min-height: 310px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .room-meta {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .meta-chip,
+  .room-hint {
+    font-size: 9.5px;
+    padding: 5px 7px;
+  }
+
+  .room-hint {
+    bottom: 10px;
+  }
+
+  .flick-btn {
+    flex: 1 1 100%;
+    padding: 15px 16px;
+  }
+
+  .tip {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .back {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flick-btn {
+    transition: none;
+  }
+}

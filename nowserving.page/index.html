@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Now serving</title>
+  <meta name="description" content="Take ticket 404 and watch the queue board. Your number never comes up.">
+  <meta name="theme-color" content="#f2eee3">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main class="page">
+    <header class="top">
+      <div>
+        <p class="kicker">nowserving.page</p>
+        <h1>Now serving.</h1>
+      </div>
+      <p class="intro">Take a ticket. Watch the board. Your number will not come up. It never does.</p>
+    </header>
+
+    <section class="counter" aria-label="Queue board and your ticket">
+      <div class="board" id="board" role="img" aria-label="Now serving 397">
+        <p class="board-label">Now serving</p>
+        <div class="digits" id="digits" aria-hidden="true">
+          <span class="digit">3</span><span class="digit">9</span><span class="digit">7</span>
+        </div>
+        <div class="board-foot">
+          <span>Queue desk 1</span>
+          <span id="checks">0 checks</span>
+        </div>
+      </div>
+
+      <aside class="ticket" aria-label="Your ticket number is 404">
+        <p class="ticket-top">Your number</p>
+        <p class="ticket-number">404</p>
+        <p class="ticket-bottom">Please wait indefinitely</p>
+        <div class="barcode" aria-hidden="true"></div>
+      </aside>
+    </section>
+
+    <div class="message-row">
+      <p class="message" id="message" role="status" aria-live="polite">Now serving 397. You have 404. Keep watching.</p>
+      <button class="check-btn" id="check-btn" type="button">Check the board <span aria-hidden="true">→</span></button>
+    </div>
+  </main>
+
+  <footer class="foot">There is no queue. There is no clerk. There is only the board.</footer>
+
+  <script src="nowserving.js"></script>
+</body>
+</html>

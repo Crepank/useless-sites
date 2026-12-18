@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sangerio — one pug, no top speed</title>
+  <meta name="description" content="A pug licks the screen. Start the timer and the video gets faster every second, with no top speed.">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back back--dark" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main class="stage">
+    <video id="video" src="../assets/sanger-dk.mp4" poster="../assets/img/sanger-poster.jpg" muted loop playsinline preload="auto" aria-label="A pug licking the camera"></video>
+
+    <section class="hud" id="hud" aria-label="Timer and video speed" hidden>
+      <div class="hud-block">
+        <span class="hud-label">Time</span>
+        <strong id="timer">00:00.0</strong>
+      </div>
+      <p class="hud-rule">Faster every second.<br>No top speed.</p>
+      <div class="hud-block hud-speed">
+        <span class="hud-label">Video speed</span>
+        <strong id="speed">×1.00</strong>
+      </div>
+    </section>
+
+    <button class="reset" id="reset" type="button" hidden>Reset</button>
+
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="start-inner">
+        <p class="kicker">sangerio.dk</p>
+        <h1 id="start-title">One pug.<br>No top speed.</h1>
+        <p class="start-copy">Start the timer. The video gets faster every second. It never stops.</p>
+        <button class="start-btn" id="start-btn" type="button">Start the timer <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </main>
+
+  <script src="sanger.js"></script>
+</body>
+</html>

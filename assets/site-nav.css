@@ -1,0 +1,47 @@
+/* The small "All sites" link shared by every useless site. */
+.back {
+  --back-bg: #fffdf8;
+  --back-fg: #141414;
+  --back-line: #141414;
+  --back-shadow: #141414;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--back-line);
+  background: var(--back-bg);
+  box-shadow: 3px 3px 0 var(--back-shadow);
+  color: var(--back-fg);
+  font: 500 12px/1 "DM Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.back:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--back-shadow);
+}
+.back:active {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--back-shadow);
+}
+.back:focus-visible {
+  outline: 2px solid #f15a24;
+  outline-offset: 3px;
+}
+.back--dark {
+  --back-bg: #141414;
+  --back-fg: #fffdf8;
+  --back-line: #fffdf8;
+  --back-shadow: #f15a24;
+}
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    transition: none;
+  }
+}

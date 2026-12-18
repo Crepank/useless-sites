@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting sheep</title>
+  <meta name="description" content="Press the button. A sheep jumps the fence. The number goes up.">
+  <meta name="theme-color" content="#e8e3fa">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main class="page">
+    <header class="top">
+      <div class="title-block">
+        <p class="kicker">countingsheep.lol</p>
+        <h1>Counting sheep.</h1>
+        <p class="lede">Press the button. A sheep jumps the fence. The number goes up. That is the whole idea.</p>
+      </div>
+      <div class="counter" aria-hidden="true">
+        <span>Sheep counted</span>
+        <strong id="count">0</strong>
+      </div>
+    </header>
+
+    <section class="field" id="field" aria-label="A field with one fence">
+      <svg class="cloud cloud-a" viewBox="0 0 124 54" aria-hidden="true" focusable="false">
+        <path d="M24 48C4 48 4 22 24 22 26 6 50 2 62 14 76 2 98 10 98 24c20 0 20 24 0 24z" fill="#fffdf8" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <svg class="cloud cloud-b" viewBox="0 0 124 54" aria-hidden="true" focusable="false">
+        <path d="M24 48C4 48 4 22 24 22 26 6 50 2 62 14 76 2 98 10 98 24c20 0 20 24 0 24z" fill="#fffdf8" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="lane" id="lane" aria-hidden="true"></div>
+
+      <div class="ground" aria-hidden="true"></div>
+
+      <div class="fence" id="fence" aria-hidden="true">
+        <svg viewBox="0 0 190 140" focusable="false">
+          <g stroke="#141414" stroke-width="4" stroke-linejoin="round">
+            <rect x="12" y="28" width="11" height="112" fill="#d7a455"/>
+            <rect x="167" y="28" width="11" height="112" fill="#d7a455"/>
+            <rect x="0" y="50" width="190" height="11" fill="#f0d08a"/>
+            <rect x="0" y="96" width="190" height="11" fill="#f0d08a"/>
+            <rect x="35" y="14" width="14" height="126" rx="3" fill="#f0d08a"/>
+            <rect x="70" y="14" width="14" height="126" rx="3" fill="#f0d08a"/>
+            <rect x="105" y="14" width="14" height="126" rx="3" fill="#f0d08a"/>
+            <rect x="140" y="14" width="14" height="126" rx="3" fill="#f0d08a"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <button class="release-btn" id="release" type="button">Release a sheep <span aria-hidden="true">→</span></button>
+      <p class="note">No sheep are harmed. They enjoy this.</p>
+    </footer>
+  </main>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="sheep.js"></script>
+</body>
+</html>

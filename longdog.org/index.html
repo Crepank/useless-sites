@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long dog</title>
+  <meta name="description" content="Press one button and a dachshund gets longer. Keep pressing and scroll sideways.">
+  <meta name="theme-color" content="#f1e0c8">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <header class="top">
+    <p class="kicker">longdog.org</p>
+    <h1>Long dog.</h1>
+    <p class="intro">Press the button. The dog gets longer. Scroll sideways to see the rest of him.</p>
+  </header>
+
+  <main class="hall" id="hall" aria-label="A very long dachshund">
+    <div class="scene">
+      <svg id="dog" viewBox="0 0 584 300" role="img" aria-label="A long brown dachshund, stretched out from left to right" focusable="false"></svg>
+    </div>
+  </main>
+
+  <footer class="controls">
+    <button class="longer-btn" id="longer" type="button">Make the dog longer <span aria-hidden="true">→</span></button>
+    <div class="meter">
+      <span>Length</span>
+      <strong id="length">1.0 m</strong>
+    </div>
+  </footer>
+
+  <script src="longdog.js"></script>
+</body>
+</html>
