@@ -1,0 +1,26 @@
+name: Sync site files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and extract site files
+        run: |
+          curl -fsSL -o /tmp/site.tar.gz "https://tmpfiles.org/dl/1797574971.e4ee8f88b6d93b7c/woAIGhmsCj3z/obbit-site.tar.gz"
+          tar -xzf /tmp/site.tar.gz -C .
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add petrock.fun and toaster.town, rename to Obbit, add WebSim build"
+          git push
