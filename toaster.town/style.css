@@ -1,0 +1,476 @@
+:root {
+  --bg: #e4edf4;
+  --ink: #141414;
+  --card: #fffdf8;
+  --accent: #2f6fa8;
+  --deep: #255a8a;
+  --orange: #f15a24;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1240px;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 66px 28px 22px;
+}
+
+.top {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: 18px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(3.1rem, 6.6vw, 5.2rem)/0.88 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 52ch;
+  margin: 11px 0 0;
+  color: #3b5268;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.counter {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+.counter span {
+  margin-bottom: 7px;
+  color: #3b5268;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.counter strong {
+  display: inline-block;
+  color: var(--deep);
+  font: 400 clamp(3.6rem, 7vw, 5.8rem)/0.82 var(--serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  transform-origin: right center;
+}
+
+.counter strong.is-bumped {
+  animation: count-bump 0.32s ease;
+}
+
+@keyframes count-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+
+/* Kitchen scene */
+.scene {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  min-height: 420px;
+  padding: 50px 4% 46px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background-color: #eaf1f7;
+  background-image:
+    linear-gradient(rgba(20, 20, 20, 0.06) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.06) 2px, transparent 2px);
+  background-size: 58px 58px;
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 46px;
+  border-top: 2px solid var(--ink);
+  background: #f3e7d3;
+}
+
+.meta-chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 6px 8px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Toaster */
+.toaster {
+  position: relative;
+  z-index: 2;
+  display: block;
+  justify-self: center;
+  width: min(92%, 300px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toaster svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: transform 0.16s ease;
+}
+
+.toaster:hover:not(:disabled) svg {
+  transform: translateY(-3px);
+}
+
+.toaster:active:not(:disabled) svg {
+  transform: translateY(2px);
+}
+
+.toaster:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.toaster:disabled {
+  cursor: default;
+}
+
+.toaster .knob {
+  transition: transform 0.24s ease;
+}
+
+.toaster.is-toasting .knob {
+  transform: translateY(62px);
+}
+
+.toaster .bread {
+  transform: translateY(50px);
+}
+
+.toaster.is-popped .bread {
+  animation: bread-pop 0.3s ease;
+}
+
+@keyframes bread-pop {
+  0% { transform: translateY(50px); }
+  45% { transform: translateY(-12px); }
+  100% { transform: translateY(50px); }
+}
+
+.toaster .heat {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.toaster.is-toasting .heat {
+  opacity: 1;
+}
+
+/* Plate and toast */
+.plate-area {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: center;
+  width: min(86%, 230px);
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  height: 170px;
+}
+
+.toast {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 88px;
+  height: 88px;
+  margin-left: -44px;
+  transform-origin: 50% 90%;
+}
+
+.toast svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plate {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin-top: -6px;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 6px 0 rgba(20, 20, 20, 0.12);
+}
+
+.plate::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 24px;
+  left: 24px;
+  height: 12px;
+  border: 2px solid rgba(20, 20, 20, 0.22);
+  border-top: 0;
+  border-radius: 50%;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 20px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.lever-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 4px 4px 0 var(--accent);
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.lever-btn span {
+  font-size: 20px;
+  line-height: 0.5;
+}
+
+.lever-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  background: var(--accent);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.lever-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.lever-btn:focus-visible,
+.clear-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.lever-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.clear-btn {
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.clear-btn[hidden] {
+  display: none;
+}
+
+.status {
+  margin: 0;
+  color: #3b5268;
+  font: 400 11px/1.5 var(--mono);
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 72px 16px 18px;
+  }
+
+  .top {
+    margin-bottom: 14px;
+    gap: 6px 16px;
+  }
+
+  .kicker {
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: clamp(2.85rem, 13.5vw, 4rem);
+  }
+
+  .lede {
+    margin-top: 8px;
+    font-size: 0.93rem;
+  }
+
+  .counter span {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .counter strong {
+    font-size: clamp(3rem, 13vw, 4rem);
+  }
+
+  .scene {
+    min-height: 370px;
+    padding: 46px 2% 42px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .scene::after {
+    height: 42px;
+  }
+
+  .meta-chip {
+    top: 10px;
+    left: 10px;
+    font-size: 9px;
+  }
+
+  .stack {
+    height: 150px;
+  }
+
+  .toast {
+    width: 76px;
+    height: 76px;
+    margin-left: -38px;
+  }
+
+  .toaster {
+    width: min(94%, 260px);
+  }
+
+  .plate {
+    height: 34px;
+    border-width: 4px;
+  }
+
+  .controls {
+    padding-top: 15px;
+  }
+
+  .control-row {
+    flex: 1 1 100%;
+  }
+
+  .lever-btn {
+    flex: 1 1 100%;
+    padding: 15px 16px;
+  }
+
+  .status {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .back {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter strong.is-bumped,
+  .toaster.is-popped .bread {
+    animation: none;
+  }
+
+  .toaster svg,
+  .toaster .knob,
+  .toaster .heat,
+  .lever-btn {
+    transition: none;
+  }
+}

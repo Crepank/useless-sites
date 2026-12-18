@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet rock</title>
+  <meta name="description" content="Click a rock to pat it. The rock sits there and the pat count goes up.">
+  <meta name="theme-color" content="#dfe9dc">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/site-nav.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="back" href="../"><span aria-hidden="true">←</span> All sites</a>
+
+  <main class="page">
+    <header class="top">
+      <div class="title-block">
+        <p class="kicker">petrock.fun</p>
+        <h1>Pet rock.</h1>
+        <p class="lede">Click the rock to pat it. That is all it needs. That is all it does.</p>
+      </div>
+      <div class="counter" aria-hidden="true">
+        <span>Pats given</span>
+        <strong id="count">0</strong>
+      </div>
+    </header>
+
+    <section class="pen" aria-label="A pet rock on a patch of grass">
+      <p class="rock-says" id="rock-says" role="status" aria-live="polite">The rock is fine.</p>
+
+      <button class="rock-btn" id="rock-btn" type="button" aria-label="Pet rock. Click to pat it.">
+        <svg viewBox="0 0 360 270" aria-hidden="true" focusable="false">
+          <line x1="28" y1="236" x2="332" y2="236" fill="none" stroke="#141414" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" opacity=".45"/>
+          <ellipse cx="182" cy="238" rx="122" ry="13" fill="#141414" opacity=".13"/>
+          <g fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round">
+            <path d="M64 236c-2-12-6-20-12-26M64 236c1-10 5-18 11-24"/>
+            <path d="M296 236c-2-12-6-20-12-26M296 236c1-10 5-18 11-24"/>
+          </g>
+          <path d="M70 226c-24-4-38-26-32-56 6-32 34-62 78-82 46-20 108-24 150-2 36 18 52 52 42 86-8 28-36 48-76 52-44 4-124 8-162 2z" fill="#98a196" stroke="#141414" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M254 96c28 16 40 44 32 70-8 24-32 42-66 48 38-14 58-36 60-64 2-20-8-40-26-54z" fill="#7b847b" opacity=".85"/>
+          <path d="M112 108c14-14 34-24 56-30" fill="none" stroke="#c9d1c6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M126 176l10 14-8 18 12 12" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+          <circle cx="168" cy="152" r="6.5" fill="#141414"/>
+          <circle cx="220" cy="148" r="6.5" fill="#141414"/>
+          <path d="M176 182c14 3 28 2 40-3" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </section>
+
+    <footer class="controls">
+      <button class="pat-btn" id="pat-btn" type="button">Pat the rock <span aria-hidden="true">→</span></button>
+      <p class="note">No food. No walks. It is a rock.</p>
+    </footer>
+  </main>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="petrock.js"></script>
+</body>
+</html>

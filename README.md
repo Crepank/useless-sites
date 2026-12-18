@@ -1,6 +1,6 @@
-# Crepank’s Useless Sites
+# Obbit’s Useless Sites
 
-Eight small static websites by Crepank. No build step, no packages and no tracking.
+Ten small websites by Obbit, made for WebSim. No build step, no packages and no tracking.
 
 | # | Site | What it does |
 | - | ---- | ------------ |
@@ -12,8 +12,30 @@ Eight small static websites by Crepank. No build step, no packages and no tracki
 | 06 | `countingsheep.lol/` | Release a sheep. It jumps the fence and the counter goes up. |
 | 07 | `gooseontherun.com/` | A goose follows the pointer. Click to make it honk. |
 | 08 | `nowserving.page/` | Ticket 404 never gets called. Press the button to move the board. |
+| 09 | `petrock.fun/` | Click a rock to pat it. The rock says something new now and then. |
+| 10 | `toaster.town/` | Push the lever. Toast pops up and lands on the plate. |
 
-The two named sites follow the references you gave. The other six are new pages with working names. To rename one, rename its folder and update the matching link in `index.html`.
+The two named sites follow the references you gave. The other eight are new pages with working names. To rename one, rename its folder and update the matching link in `index.html`.
+
+## WebSim
+
+`websim/index.html` is the whole collection in one HTML file, made for WebSim.
+
+- It is one file. All ten sites and the browse page live inside it.
+- Links use hash paths, for example `#/petrock.fun`, so the back link returns to the browse page inside the same file.
+- Fonts, the crouton image, the pug clip and the poster load from `https://crepank.github.io/useless-sites/assets/`. If you move those assets, change `BASE` in `tools/build-websim.py` and run it again.
+
+To put it on WebSim:
+
+1. Open WebSim and make a new project.
+2. Open **View Source** and replace `index.html` with the contents of `websim/index.html`.
+3. Save and post the project from the `obbit` account.
+
+After you change any site, rebuild the WebSim file:
+
+```sh
+python3 tools/build-websim.py
+```
 
 ## Run it locally
 
@@ -41,6 +63,8 @@ If the default branch is not `main`, change `branches: [main]` in the workflow f
 - `index.html`, `styles.css`, `app.js` — the browse page and random-site button.
 - One folder per site — each has its own `index.html`, styles and script.
 - `assets/` — shared fonts, the crouton image, the pug clip and poster, the icon and the shared back-link style.
+- `websim/index.html` — the single-file WebSim build.
+- `tools/build-websim.py` — builds the WebSim file from the site folders.
 - `.nojekyll` — tells GitHub Pages to serve the files as they are.
 
 ## Asset notes

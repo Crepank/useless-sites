@@ -721,6 +721,24 @@ h1 em {
   font: 400 39px/1 var(--serif);
 }
 
+/* Card 09: pet rock, and card 10: toaster */
+.art-petrock svg,
+.art-toaster svg {
+  display: block;
+  width: auto;
+  height: 94%;
+  max-width: 86%;
+}
+
+.art-petrock {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.art-toaster svg {
+  height: 92%;
+}
+
 /* Footer */
 .site-footer {
   background: var(--ink);
